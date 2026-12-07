@@ -1,0 +1,45 @@
+/*
+VOICE   playful board-game warmth, engineering-honest underneath
+IDEA    the game itself: green board, title-deed cards, metal tokens, bank notes
+PICTURE live 3D model of the machine on an ivory "board" stage
+COLOUR  board green fading to ivory; property colours as card bands; silver + gold metal for key bits
+TYPE    League Spartan (box-lid lettering) + Inter; VT323 for the LCD
+*/
+:root{
+  color-scheme:light;
+  --g9:#08331f;--g8:#0b4a2e;--g7:#0f5a39;--g6:#17744a;--g5:#23905a;--mint:#dcefdf;
+  --ivory:#fbf8ef;--cream:#f3ecda;--paper:#fffdf7;--ink:#14201a;--muted:#4c5c53;--line:#ddd5bf;
+  --brown:#8a4b2a;--sky:#8fcbeb;--pink:#d23c8c;--orange:#ef8a22;--red:#d9252c;--yellow:#f3cb17;--gp:#1f9e55;--navy:#1f4ea1;
+  --silver:linear-gradient(135deg,#fbfcfd 0%,#c3c8ce 26%,#f1f3f5 48%,#959ca5 74%,#e4e7ea 100%);
+  --gold:linear-gradient(135deg,#fff4b8 0%,#d8a521 32%,#fde9a6 54%,#a5741b 82%,#f2d06b 100%);
+  --r:18px;--shadow:0 1px 0 rgba(0,0,0,.04),0 10px 28px -14px rgba(8,51,31,.35);
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"League Spartan",Inter,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.6vw,46px);font-weight:800;letter-spacing:-.01em}
+h3{font-size:21px;font-weight:700}
+p{margin:0 0 .9em}
+a{color:var(--g6);text-underline-offset:3px}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(52px,7vw,96px) max(5vw,18px)}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--muted);max-width:68ch}
+.note{font-size:13.5px;color:var(--muted)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:99px;background:#fff3c4;color:#6b4e00;border:1px solid #ecd57b;white-space:nowrap;vertical-align:middle}
+.tag.plan{background:#e5f1ff;color:#123e78;border-color:#b6d3f6}
+.btn{appearance:none;border:0;font:600 15px/1 Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;color:var(--ink);background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn:hover{box-shadow:inset 0 0 0 1.5px var(--g6)}
+.btn[aria-pressed=true]{background:var(--g7);color:#fff;box-shadow:none}
+.btn.metal{background:var(--gold);color:#3b2a00;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 2px 6px -2px rgba(80,55,0,.6)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.sec-h{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.token{width:52px;height:52px;flex:none;border-radius:50%;background:var(--silver);display:grid;place-items:center;box-shadow:0 2px 0 rgba(255,255,255,.8) inset,0 -2px 0 rgba(0,0,0,.12) inset,0 6px 14px -6px rgba(0,0,0,.45)}
+.token svg{width:70%;height:70%}
+.token.gold{background:var(--gold)}
+.grid{display:grid;gap:18px}
+.rv{transition:opacity .7s ease,transform .7s ease}
+.js .rv:not(.in){opacity:0;transform:translateY(18px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
