@@ -32,33 +32,39 @@ $('cut').innerHTML = CUT.map(x => `<div class="pc mort rv"><div class="band-c"><
 /* ---------- Photos: drop files with these names into images/ ---------- */
 const PHOTOS = [
   {f:'final-build', cap:'The finished banker'},
+  {f:'control-panel', cap:'Keypad, LCD and Pass GO button'},
   {f:'carousel', cap:'Carousel and compartments'},
   {f:'lift-cradle', cap:'Lift cradle and output roller'},
-  {f:'cad-assembly', cap:'CAD: full assembly'},
-  {f:'cad-lift', cap:'CAD: lift mechanism'},
   {f:'wiring', cap:'Wiring and breadboard'},
   {f:'electronics', cap:'Arduino Mega and motor drivers'},
-  {f:'control-panel', cap:'Keypad, LCD and Pass GO button'},
   {f:'team', cap:'The team'},
+  {f:'cad-assembly', cap:'CAD: full planned assembly'},
+  {f:'cad-lift', cap:'CAD: lift mechanism'},
 ];
-const cam = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
-$('gal').innerHTML = PHOTOS.map((p,i) => `<figure class="ph rv" data-i="${i}"><div class="img"><div>${cam}<div>Photo coming soon</div><small>images/${esc(p.f)}.jpg</small></div></div><figcaption>${esc(p.cap)}</figcaption></figure>`).join('');
+// Each slot stays hidden until its photo loads, so missing photos leave no empty boxes.
+$('gal').innerHTML = PHOTOS.map((p,i) => `<figure class="ph rv" data-i="${i}" hidden><div class="img"></div><figcaption>${esc(p.cap)}</figcaption></figure>`).join('');
 document.querySelectorAll('.ph').forEach(fig => {
   const p = PHOTOS[+fig.dataset.i];
   const tryExt = (exts) => {
     if (!exts.length) return;
     const im = new Image();
-    im.alt = p.cap; im.loading = 'lazy'; im.decoding = 'async';
-    im.onload = () => { fig.querySelector('.img').appendChild(im); fig.classList.add('has'); };
+    im.alt = p.cap; im.decoding = 'async';
+    im.onload = () => { fig.querySelector('.img').appendChild(im); fig.classList.add('has'); fig.hidden = false; };
     im.onerror = () => tryExt(exts.slice(1));
     im.src = `images/${p.f}.${exts[0]}`;
   };
-  tryExt(['jpg','png','webp']);
+  fig.load = () => tryExt(['jpg','png','webp']);
   fig.addEventListener('click', () => {
     const im = fig.querySelector('img'); if (!im) return;
     $('lbImg').src = im.src; $('lbImg').alt = p.cap; $('lbCap').textContent = p.cap; $('lb').hidden = false; $('lbX').focus();
   });
 });
+const galObs = new IntersectionObserver(es => {
+  if (!es[0].isIntersecting) return;
+  galObs.disconnect();
+  document.querySelectorAll('.ph').forEach(f => f.load());
+}, {rootMargin:'1500px 0px'});
+galObs.observe($('gallery'));
 const closeLb = () => { $('lb').hidden = true; };
 $('lbX').addEventListener('click', closeLb);
 $('lb').addEventListener('click', e => { if (e.target === $('lb')) closeLb(); });

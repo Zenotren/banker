@@ -14,7 +14,7 @@ Changes you upload later go live within about 10 minutes. The link (and the QR c
 
 ## Add photos
 
-Put photos in the `images` folder with these exact names. A placeholder shows until the file exists, and you don't need to edit any code. `.jpg`, `.png` and `.webp` all work.
+Put photos in the `images` folder with these exact names. A slot stays hidden until its file exists, and you don't need to edit any code. `.jpg`, `.png` and `.webp` all work.
 
 | File name | Shows |
 |---|---|
