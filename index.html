@@ -108,11 +108,11 @@
       <h1>The Monopoly <span>Banker</span></h1>
     </div>
     <div>
-      <p class="lede">Monopoly is supposed to be about building empires, not counting bills. Our automated banker is designed to pay out real paper Monopoly money, so nobody has to sit out as the bank and the game keeps moving.</p>
+      <p class="lede">Anyone who's played Monopoly knows the banker barely gets to play. They're too busy handing out $200s and making change. So we set out to build a machine that does the banking for you, with real paper money.</p>
       <ul class="chips">
         <li><b>7</b>bill types, $1 to $500</li>
         <li><b>3</b>stepper motors</li>
-        <li><b>315</b>bill storage target</li>
+        <li><b>315</b>bills it should hold</li>
         <li><b>8</b>teammates</li>
       </ul>
     </div>
@@ -148,7 +148,7 @@
         <button class="tg" type="button" id="bIso" aria-pressed="false">Electronics only</button>
         <button class="tg" type="button" id="bIntake" aria-pressed="false">Cut intake</button>
       </div>
-      <p class="note">Our latest CAD model. A few parts are stand-ins: it shows an Uno-sized board where the real build has a Mega, and the cut intake is drawn see-through. Colours were added for this site.</p>
+      <p class="note">This is our latest CAD model. A few parts are stand-ins (it shows an Uno-sized board, but the real thing runs on a Mega), and the intake we cut is see-through. We added the colours just for this site.</p>
     </div>
   </div>
 </section>
@@ -177,21 +177,21 @@
   <div class="wrap grid why-grid">
     <div class="rv">
       <div class="sec-h"><span class="token"><svg><use href="#i-bank"/></svg></span><h2>Nobody has to be the bank</h2></div>
-      <p class="lede">In a normal game one player plays banker: paying salaries, counting out cash, making change. It slows everything down, pulls that person out of their own strategy and invites mistakes. We set out to hand the payouts to a machine and still keep real paper money on the table.</p>
+      <p class="lede">In a normal game, somebody gets stuck being the bank. They're paying out every time someone passes GO, counting change, and half the time they lose track of their own turn. Mistakes happen too. We wanted a machine to take over the payouts but still keep real paper money on the table, because honestly that's half the fun.</p>
       <div class="targets">
-        <div><b>7</b><span>denominations: $1, $5, $10, $20, $50, $100 and $500, each in its own compartment</span></div>
-        <div><b>315</b><span>bills of storage, 45 per compartment <span class="tag">design target</span></span></div>
-        <div><b>2 h</b><span>of play on one load <span class="tag">design target</span></span></div>
+        <div><b>7</b><span>kinds of bills ($1, $5, $10, $20, $50, $100 and $500), each with its own compartment</span></div>
+        <div><b>315</b><span>bills it should hold, 45 in each compartment <span class="tag">design target</span></span></div>
+        <div><b>2 h</b><span>of play before it needs a refill <span class="tag">design target</span></span></div>
       </div>
     </div>
     <div class="rv">
-      <h3 style="margin:6px 0 14px">What success looks like</h3>
+      <h3 style="margin:6px 0 14px">How we'll know it works</h3>
       <div class="grid aims">
-        <div class="pc" style="--c:var(--red)"><div class="band-c"><small>Goal 1</small><h3>One bill</h3></div><div class="body">Feeds exactly one bill at a time, every time.</div></div>
-        <div class="pc" style="--c:var(--yellow);--fc:#2a2200"><div class="band-c"><small>Goal 2</small><h3>Same spot</h3></div><div class="body">The carousel stops in the same position on every turn.</div></div>
-        <div class="pc" style="--c:var(--navy)"><div class="band-c"><small>Goal 3</small><h3>Right amount</h3></div><div class="body">Pays out exactly what the player asked for.</div></div>
+        <div class="pc" style="--c:var(--red)"><div class="band-c"><small>Goal 1</small><h3>One bill</h3></div><div class="body">Pushes out exactly one bill at a time. Not two, not zero.</div></div>
+        <div class="pc" style="--c:var(--yellow);--fc:#2a2200"><div class="band-c"><small>Goal 2</small><h3>Same spot</h3></div><div class="body">The carousel stops in the same spot every single time.</div></div>
+        <div class="pc" style="--c:var(--navy)"><div class="band-c"><small>Goal 3</small><h3>Right amount</h3></div><div class="body">You get exactly what you asked for.</div></div>
       </div>
-      <p class="note" style="margin-top:14px">These are the criteria we're testing against. We'll post measured results here once testing is done.</p>
+      <p class="note" style="margin-top:14px">These are what we're testing against. We'll post our real results here once we have them.</p>
     </div>
   </div>
 </section>
@@ -225,37 +225,37 @@
 <section class="band" id="how">
   <div class="wrap">
     <div class="sec-h rv"><span class="token"><svg><use href="#i-gear"/></svg></span><h2>How it works</h2></div>
-    <p class="lede rv">Bills are loaded by hand into seven compartments on a rotating carousel, one denomination each. When a player asks for money, the Arduino works out which bills to pay, turns the carousel and feeds the bills out one at a time.</p>
+    <p class="lede rv">You load the bills by hand into seven compartments on a spinning carousel, one kind of bill in each. When someone asks for money, the Arduino figures out which bills to give, spins the right compartment over, and pushes them out one at a time.</p>
     <div class="flow rv" aria-label="System diagram: inputs feed the Arduino, which drives the display and three motors">
       <div class="col">
         <small>Inputs</small>
-        <div class="node" style="--k:var(--orange)"><div><b>4 × 4 keypad</b><span>Type an amount, confirm with #</span></div></div>
+        <div class="node" style="--k:var(--orange)"><div><b>4 × 4 keypad</b><span>Type an amount, hit # to confirm</span></div></div>
         <div class="node" style="--k:var(--orange)"><div><b>Pass GO button</b><span>One press pays $200</span></div></div>
-        <div class="node" style="--k:var(--sky)"><div><b>Magnetic home switch</b><span>Marks the carousel's home position</span></div></div>
-        <div class="node" style="--k:var(--sky)"><div><b>IR bill sensor</b><span>Sees each bill leave</span></div></div>
+        <div class="node" style="--k:var(--sky)"><div><b>Magnetic home switch</b><span>Tells us where home is</span></div></div>
+        <div class="node" style="--k:var(--sky)"><div><b>IR bill sensor</b><span>Sees each bill go out</span></div></div>
       </div>
       <div class="wire"></div>
-      <div class="brain"><div class="chip"></div><b>Arduino Mega 2560</b><span>Reads the keys and sensors, picks the bills, drives the motors</span></div>
+      <div class="brain"><div class="chip"></div><b>Arduino Mega 2560</b><span>Reads the inputs, picks the bills, runs the motors</span></div>
       <div class="wire"></div>
       <div class="col">
         <small>Outputs</small>
-        <div class="node" style="--k:var(--yellow)"><div><b>16 × 2 LCD</b><span>Menus, amounts and prompts</span></div></div>
-        <div class="node" style="--k:var(--red)"><div><b>Carousel stepper</b><span>Turns the right compartment into place</span></div></div>
-        <div class="node" style="--k:var(--red)"><div><b>Lift stepper</b><span>Raises the roller up to the bills</span></div></div>
-        <div class="node" style="--k:var(--red)"><div><b>Output roller stepper</b><span>Feeds one bill out</span></div></div>
+        <div class="node" style="--k:var(--yellow)"><div><b>16 × 2 LCD</b><span>Menus and prompts</span></div></div>
+        <div class="node" style="--k:var(--red)"><div><b>Carousel stepper</b><span>Spins the right compartment over</span></div></div>
+        <div class="node" style="--k:var(--red)"><div><b>Lift stepper</b><span>Pushes the roller up to the bills</span></div></div>
+        <div class="node" style="--k:var(--red)"><div><b>Output roller stepper</b><span>Pushes one bill out</span></div></div>
       </div>
     </div>
     <div class="legend rv"><span style="--k:var(--orange)">Player input</span><span style="--k:var(--sky)">Sensor feedback</span><span style="--k:var(--red)">Physical output</span><span style="--k:var(--yellow)">Display feedback</span></div>
-    <p class="note rv" style="margin-top:10px">Each stepper runs through its own ULN2003 driver board. The motors get 5 V from a separate supply that shares a ground with the Arduino.</p>
+    <p class="note rv" style="margin-top:10px">Each stepper gets its own ULN2003 driver board. The motors run off a separate 5 V supply, and its ground has to connect to the Arduino's or the drivers won't respond.</p>
 
-    <h3 class="rv" style="margin-top:44px">One payout, step by step <span class="tag plan">How it's designed to run</span></h3>
+    <h3 class="rv" style="margin-top:44px">One payout, step by step <span class="tag plan">The plan</span></h3>
     <ol class="steps">
-      <li class="rv"><b>Ask</b><span>A player types an amount on the keypad and presses # to confirm, or hits Pass GO for $200.</span></li>
-      <li class="rv"><b>Plan</b><span>The Arduino picks the fewest bills that make the amount from what's in stock. $350 becomes three $100s and one $50.</span></li>
-      <li class="rv"><b>Turn</b><span>With the lift lowered, the carousel turns from its home position until the right compartment sits over the output roller.</span></li>
-      <li class="rv"><b>Lift and feed</b><span>The lift raises the roller through a slot in the bottom of the compartment, and the roller pushes one bill out.</span></li>
-      <li class="rv"><b>Count</b><span>The IR sensor sees the bill go by. The Arduino takes it off the total and feeds the next one.</span></li>
-      <li class="rv"><b>Done</b><span>The lift drops before every turn. When the amount is paid, the screen says "Take your cash!"</span></li>
+      <li class="rv"><b>Ask</b><span>Someone types an amount on the keypad and hits #. Or they just press Pass GO for $200.</span></li>
+      <li class="rv"><b>Plan</b><span>The Arduino works out the fewest bills it can use from what's left. $350 turns into three $100s and a $50.</span></li>
+      <li class="rv"><b>Turn</b><span>The lift drops out of the way, and the carousel spins from home until the right compartment is sitting over the roller.</span></li>
+      <li class="rv"><b>Lift and feed</b><span>The lift pushes the roller up through a slot in the bottom of the compartment, and the roller pushes one bill out.</span></li>
+      <li class="rv"><b>Count</b><span>The IR sensor sees the bill go by. The Arduino counts it and moves on to the next one.</span></li>
+      <li class="rv"><b>Done</b><span>The lift always drops before the carousel turns again. Once everything's paid, the screen says "Take your cash!"</span></li>
     </ol>
   </div>
 </section>
@@ -299,7 +299,7 @@
 <section class="band" id="try">
   <div class="wrap">
     <div class="sec-h rv"><span class="token gold"><svg><use href="#i-keypad"/></svg></span><h2>Try the banker</h2></div>
-    <p class="lede rv">Here's our player menu running in your browser. The screens and keys match the code on our Arduino, and the pretend bank starts full: 45 bills in every compartment. Press <b>A</b> to withdraw, type an amount, then <b>#</b> twice. Or just hit Pass GO.</p>
+    <p class="lede rv">This is our actual player menu, running right in your browser. The screens and keys match the code on our Arduino, and the bank starts full with 45 of every bill. Press <b>A</b>, type an amount, then hit <b>#</b> twice. Or just mash Pass GO.</p>
     <div class="sim">
       <div class="device rv" aria-label="Banker control panel simulator">
         <div class="lcd"><div class="scr" id="lcd" aria-live="polite"></div></div>
@@ -313,7 +313,7 @@
       </div>
       <div class="simfoot rv">
         <button class="btn" type="button" id="refill">Refill the bank</button>
-        <span class="note">Simulation only: the real machine's timing and behaviour may differ. B (Deposit) and C (Pay) need the bill intake, which we cut.</span>
+        <span class="note">Heads up, this is just a simulation, so the real machine's timing might be a bit different. B (Deposit) and C (Pay) don't do anything here because they need the intake, which we cut.</span>
       </div>
     </div>
   </div>
@@ -330,11 +330,11 @@
 <section class="band" id="parts">
   <div class="wrap">
     <div class="sec-h rv"><span class="token"><svg><use href="#i-deed"/></svg></span><h2>What's inside</h2></div>
-    <p class="lede rv">Every part has its own title deed. Pin numbers come from our code's pin map as of December 4, and the carousel and roller pins could still change.</p>
+    <p class="lede rv">Every part gets its own property card. The pin numbers come straight from our code as of December 4, and the carousel and roller pins might still change.</p>
     <p class="swipe">Swipe sideways to see every part →</p>
     <div class="grid cards" id="cards"></div>
     <h3 class="rv" style="margin-top:46px">Mortgaged: cut from the demo build</h3>
-    <p class="note rv">All of these were in the original plan. We set them aside so we'd have a reliable machine for the demo.</p>
+    <p class="note rv">These were all part of the original plan. We set them aside so we'd have something that actually works for the demo.</p>
     <p class="swipe">Swipe for more →</p>
     <div class="grid cards" id="cut"></div>
   </div>
@@ -355,16 +355,16 @@
 <section class="band" id="struggles">
   <div class="wrap">
     <div class="sec-h rv"><span class="token"><svg><use href="#i-wrench"/></svg></span><h2>Struggles and stories</h2></div>
-    <p class="lede rv">Some of what went wrong, what surprised us and what we learned along the way.</p>
+    <p class="lede rv">Not everything went to plan. Here's some of what broke, what surprised us, and what we figured out.</p>
     <p class="swipe">Swipe sideways for more stories →</p>
     <div class="grid st">
-      <div class="pc rv" style="--c:var(--red)"><div class="band-c"><small>Our biggest headache</small><h3>The lift</h3></div><div class="body"><p>The roller sits in a cradle under the carousel. It has to rise through the compartment's bottom slot to reach the bills, then drop out of the way before the carousel turns. Making that cradle move up and down smoothly, and getting all the pieces to actually fit together, was our biggest mechanical struggle. A rack and pinion is what finally did the job.</p><div class="who" data-who="Osy Milo"></div></div></div>
-      <div class="pc rv" style="--c:var(--orange)"><div class="band-c"><small>Racing the clock</small><h3>Timing</h3></div><div class="body"><p>Eight people, a lot of parts and a fixed demo date. We had to decide what really mattered. In the end we cut the whole intake mechanism so the payout side would be ready for demo day.</p></div></div>
-      <div class="pc rv" style="--c:var(--navy)"><div class="band-c"><small>Electrical</small><h3>Out of pins</h3></div><div class="body"><p>The keypad and LCD alone used 15 of the Uno's pins, which left almost nothing for three motors and the sensors. The Mega has 54 digital pins plus 16 analog, so every part gets its own and we could drop the I/O expander.</p><div class="who" data-who="Zen Minh"></div></div></div>
-      <div class="pc rv" style="--c:var(--sky);--fc:#0d2b3d"><div class="band-c"><small>Sensors</small><h3>Seeing every bill</h3></div><div class="body"><p>The IR sensor that checks each bill crossing had to sit in exactly the right spot, with its sensitivity tuned so it reliably sees every bill go by. For the home switch, a stronger magnet pointed the right way made all the difference.</p><div class="who" data-who="Zen"></div></div></div>
-      <div class="pc rv" style="--c:var(--yellow);--fc:#2a2200"><div class="band-c"><small>Software</small><h3>Making change is hard</h3></div><div class="body"><p>Always grabbing the biggest bill that fits sounds smart, but it can get stuck when the bank runs low. Say a player is owed $60 and the bank only has one $50 and three $20s. Grab the $50 first and you still owe $10, with no small bills left to pay it. The right answer is three $20s. So our code checks the possible combinations and picks the one with the fewest bills the bank can actually pay.</p><div class="who" data-who="Minh Aung"></div></div></div>
-      <div class="pc rv" style="--c:var(--pink)"><div class="band-c"><small>Teamwork</small><h3>8 people, 1 codebase</h3></div><div class="body"><p>Our code lives on GitHub with branch protection. Every pull request is built and unit-tested automatically, and a simulated bank let us test the menus before any motor turned. On December 3 the build passed with all 18 laptop tests green.</p><div class="who" data-who="Felix"></div></div></div>
-      <div class="pc rv" style="--c:var(--gp)"><div class="band-c"><small>Mechanical</small><h3>Bills on the run</h3></div><div class="body"><p>Once the carousel started turning, bills slid out of the open fronts of their compartments. We added a gate to the front of each one to hold the bills in. Arms on the lift cradle push the gate up only when a bill is being paid out.</p><div class="who" data-who="Kaitlyn"></div></div></div>
+      <div class="pc rv" style="--c:var(--red)"><div class="band-c"><small>Our biggest headache</small><h3>The lift</h3></div><div class="body"><p>The roller sits in a cradle under the carousel. It has to come up through a slot in the bottom of the compartment to reach the bills, then get out of the way before the carousel spins. Getting that cradle to move up and down smoothly, and getting all the pieces to actually fit, was by far our biggest mechanical headache. We tried cams (we even tried flipping one) and a rack and pinion, and learned the hard way how easily a sliding part tips and jams.</p><div class="who" data-who="Osy Milo"></div></div></div>
+      <div class="pc rv" style="--c:var(--orange)"><div class="band-c"><small>Racing the clock</small><h3>Timing</h3></div><div class="body"><p>Eight people, a ton of parts, and a demo date that wasn't moving. We had to be honest about what mattered most. In the end we cut the whole intake so the payout side would be ready in time.</p></div></div>
+      <div class="pc rv" style="--c:var(--navy)"><div class="band-c"><small>Electrical</small><h3>Out of pins</h3></div><div class="body"><p>The keypad and LCD alone ate 15 of the Uno's pins. That left basically nothing for three motors and the sensors. So we switched to the Mega, which has 54 digital pins plus 16 analog. Now every part gets its own pins, and we didn't need the I/O expander anymore.</p><div class="who" data-who="Zen Minh"></div></div></div>
+      <div class="pc rv" style="--c:var(--sky);--fc:#0d2b3d"><div class="band-c"><small>Sensors</small><h3>Seeing every bill</h3></div><div class="body"><p>The IR sensor that checks each bill had to sit in exactly the right spot, and we had to tune its sensitivity so it catches every bill going by. For the home switch, it turned out a stronger magnet, pointed the right way, made all the difference.</p><div class="who" data-who="Zen"></div></div></div>
+      <div class="pc rv" style="--c:var(--yellow);--fc:#2a2200"><div class="band-c"><small>Software</small><h3>Making change is hard</h3></div><div class="body"><p>Always grabbing the biggest bill that fits sounds smart, but it gets stuck when the bank runs low. Say someone's owed $60 and the bank only has one $50 and three $20s. Grab the $50 first and you still owe $10, with nothing small left to pay it. The right answer is three $20s. So our code checks the combinations and picks the one with the fewest bills it can actually pay.</p><div class="who" data-who="Minh Aung"></div></div></div>
+      <div class="pc rv" style="--c:var(--pink)"><div class="band-c"><small>Teamwork</small><h3>8 people, 1 codebase</h3></div><div class="body"><p>Our code lives on GitHub with branch protection, so nothing gets merged until it's been built and tested. We also wrote a fake bank so we could test the menus before a single motor was hooked up. As of December 3, all 18 tests were passing.</p><div class="who" data-who="Felix"></div></div></div>
+      <div class="pc rv" style="--c:var(--gp)"><div class="band-c"><small>Mechanical</small><h3>Bills on the run</h3></div><div class="body"><p>Once we got the carousel spinning, bills started sliding out the open ends of the compartments. So we added a gate to the front of each one. Arms on the lift cradle push the gate up only when a bill is actually being paid out.</p><div class="who" data-who="Kaitlyn"></div></div></div>
       <div class="pc more rv" style="--c:var(--cream);--fc:var(--muted)"><div class="band-c"><small>Coming soon</small><h3>More stories</h3></div><div class="body"><p>We'll add more after demo day.</p></div></div>
     </div>
   </div>
@@ -389,7 +389,7 @@
 <section class="band" id="gallery">
   <div class="wrap">
     <div class="sec-h rv"><span class="token"><svg><use href="#i-camera"/></svg></span><h2>Build photos</h2></div>
-    <p class="lede rv">The real machine, the CAD and the wiring.</p>
+    <p class="lede rv">The real machine, the CAD, and a whole lot of wiring.</p>
     <div class="grid gal" id="gal"></div>
   </div>
   <div class="lb" id="lb" hidden><button type="button" aria-label="Close photo" id="lbX">×</button><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
@@ -416,7 +416,7 @@
     <p class="lede rv">Eight of us, eight tokens.</p>
     <div class="grid team" id="teamGrid"></div>
     <div class="contact rv">
-      <div><h3 style="font-size:26px">Come say hi</h3><p>Find us at our demo table, or read through the code on GitHub.</p></div>
+      <div><h3 style="font-size:26px">Come say hi</h3><p>Come find us at our demo table, or check out our code on GitHub.</p></div>
       <a class="btn" href="https://github.com/FelixKongyuy/monopolydealer">Project code on GitHub</a>
     </div>
   </div>

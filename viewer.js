@@ -20,62 +20,62 @@ function fail(msg) {
    k matches the part's key in assets/parts.js. A photo shows on the card if
    images/parts/<k>.jpg (or .png/.webp) exists. */
 const INFO = {
-  mega: { t: 'Arduino Mega 2560', what: 'The microcontroller board that runs the banker. The CAD shows an Uno-sized board, but the real build uses an Elegoo Mega 2560.', use: 'Runs the menus, works out which bills to pay, steps all three motors, and reads the keypad, Pass GO button, home switch and gap sensor.', pins: '54 digital pins, 16 analog' },
-  expander: { t: 'MCP23017 I/O expander', what: 'A chip that adds 16 extra input/output pins over I²C.', use: "Part of the original Uno plan. The Mega has enough pins, so the real build doesn't need it. This CAD still shows it." },
-  'drv-car': { t: 'Carousel motor driver', what: 'A ULN2003 driver board. It switches the 5 V motor current for one 28BYJ-48 stepper, and its four LEDs show which coil is on.', use: 'Steps the carousel motor so the right compartment lines up over the roller.', pins: 'IN1–IN4 on A12–A15 (provisional)' },
-  'drv-lift': { t: 'Lift motor driver', what: 'A ULN2003 driver board. It switches the 5 V motor current for one 28BYJ-48 stepper.', use: 'Steps the lift motor, which turns the pinion that raises and drops the cradle.', pins: 'IN1–IN4 on A0–A3' },
-  'drv-roll': { t: 'Output roller driver', what: 'A ULN2003 driver board. It switches the 5 V motor current for one 28BYJ-48 stepper.', use: 'Steps the output roller motor that pushes each bill out.', pins: 'IN1–IN4 on D30–D33 (provisional)' },
-  'drv-in': { t: 'Input motor driver (cut)', what: 'A ULN2003 driver board.', use: 'Would have driven the input roller. Cut with the rest of the intake.' },
-  jst: { t: 'Motor plug', what: 'The 5-wire JST plug on every 28BYJ-48 stepper.', use: 'Connects a motor to its driver board.' },
-  splitter: { t: 'Lever-nut splitter', what: 'A lever connector that splits one wire into several.', use: "Shares the 5 V motor supply between the driver boards: one splitter for positive, one for ground. The ground side also runs to the Arduino's GND." },
-  keypad: { t: '4 × 4 keypad', what: 'A 16-key membrane keypad. The CAD uses a stand-in shape.', use: 'Players type the amount they want, # to confirm, * to delete, D to go back.', pins: 'Rows A4–A7, columns A8–A11' },
-  lcd: { t: '16 × 2 LCD', what: 'A two-line character display, wired in 4-bit parallel mode. The CAD uses a stand-in shape.', use: 'Shows the menu, the amount being typed and "Take your cash!"', pins: 'RS D12, E D11, data D22–D25' },
-  gobutton: { t: 'Pass GO button', what: 'A push button.', use: 'One press pays the $200 for passing GO.', pins: 'D10, internal pull-up' },
-  gap: { t: 'IR gap sensor', what: "An infrared emitter and receiver facing each other across the bill's path.", use: 'A bill passing through breaks the beam, so the Arduino knows the bill actually made it out.', pins: 'D3' },
-  magswitch: { t: 'Magnetic home switch', what: 'A magnet sensor module on a post under the carousel.', use: "Triggers when the magnet on the carousel passes over it, marking the carousel's home position.", pins: 'D35, plus 5 V and GND' },
-  magnet: { t: 'Carousel home magnet', what: 'A toonie-sized magnet fixed to the carousel.', use: 'Sets off the home switch underneath once per turn.' },
-  'motor-car': { t: 'Carousel motor', what: 'A 28BYJ-48 geared stepper motor (5 V).', use: 'Sits under the hub and turns the carousel through the direct-drive coupler.' },
-  'motor-lift': { t: 'Lift motor', what: 'A 28BYJ-48 geared stepper motor (5 V).', use: 'Turns the pinion that drives the cradle up and down.' },
-  'motor-roll': { t: 'Output roller motor', what: 'A 28BYJ-48 geared stepper motor (5 V).', use: "Spins the output roller through the coupler on the roller's axle." },
-  'motor-in': { t: 'Input motor (cut)', what: 'A 28BYJ-48 geared stepper motor.', use: 'Would have turned the input roller. Cut with the rest of the intake.' },
-  colour: { t: 'Colour sensor (cut)', what: 'A colour sensor board with two white LEDs.', use: "Would have read each incoming bill's colour to tell its value. Cut with the intake." },
-  'wire-usb': { t: 'USB power cable', use: 'Runs from the side-mounted Anker power bank to the Arduino.' },
-  'wire-feed': { t: 'Motor power feed', use: 'Carries 5 V from the power bank to the lever-nut splitters that feed the motor drivers.' },
-  'wire-gnd': { t: 'Ground jumper', use: "Ties the motor supply's ground to the Arduino's GND. Without it the driver boards won't respond." },
-  'wire-motor': { t: 'Motor lead', use: "Connects a stepper to its driver, with slack left so moving parts don't pull on it." },
-  'wire-sensor': { t: 'Sensor harness', use: 'Carries power and the signal between a sensor and the Arduino.' },
-  'wire-i2c': { t: 'I²C harness', use: 'Links the Arduino to the old I/O expander from the Uno plan.' },
-  'wire-power': { t: 'Driver power wires', use: 'Bring 5 V and ground from the splitters to a driver board.' },
-  'wire-signal': { t: 'Driver signal harness', use: 'Carries the four step signals from the Arduino to a driver board.' },
+  "mega": {"t": "Arduino Mega 2560", "what": "The board that runs everything. The CAD shows an Uno-sized board, but the real build uses an Elegoo Mega 2560.", "use": "It runs the menus, figures out which bills to pay, steps all three motors, and reads the keypad, Pass GO button, home switch and gap sensor.", "pins": "54 digital pins, 16 analog"},
+  "expander": {"t": "MCP23017 I/O expander", "what": "A chip that adds 16 extra pins over I²C.", "use": "It was part of our original Uno plan. The Mega has plenty of pins, so we don't actually use it anymore. It's just still in the CAD."},
+  "drv-car": {"t": "Carousel motor driver", "what": "A ULN2003 driver board. It switches the 5 V current for one stepper, and the four little LEDs show which coil is on.", "use": "Steps the carousel motor so the right compartment lines up over the roller.", "pins": "IN1–IN4 on A12–A15 (provisional)"},
+  "drv-lift": {"t": "Lift motor driver", "what": "A ULN2003 driver board that switches the 5 V current for one stepper.", "use": "Steps the lift motor, which turns the pinion that moves the cradle up and down.", "pins": "IN1–IN4 on A0–A3"},
+  "drv-roll": {"t": "Output roller driver", "what": "A ULN2003 driver board that switches the 5 V current for one stepper.", "use": "Steps the motor that spins the roller and pushes each bill out.", "pins": "IN1–IN4 on D30–D33 (provisional)"},
+  "drv-in": {"t": "Input motor driver (cut)", "what": "A ULN2003 driver board.", "use": "Would've run the input roller. It got cut along with the rest of the intake."},
+  "jst": {"t": "Motor plug", "what": "The 5-wire JST plug that comes on every 28BYJ-48.", "use": "Connects a motor to its driver board."},
+  "splitter": {"t": "Lever-nut splitter", "what": "A lever connector that splits one wire into a few.", "use": "Shares the 5 V motor supply between the driver boards. One handles positive and one handles ground, and the ground side also runs to the Arduino's GND."},
+  "keypad": {"t": "4 × 4 keypad", "what": "A 16-key membrane keypad. The CAD just has a stand-in shape.", "use": "This is where you type how much you want. # confirms, * deletes, D goes back.", "pins": "Rows A4–A7, columns A8–A11"},
+  "lcd": {"t": "16 × 2 LCD", "what": "A two-line character display wired in 4-bit mode. The CAD just has a stand-in shape.", "use": "Shows the menu, the amount you're typing, and \"Take your cash!\"", "pins": "RS D12, E D11, data D22–D25"},
+  "gobutton": {"t": "Pass GO button", "what": "A push button.", "use": "One press pays out your $200 for passing GO.", "pins": "D10, internal pull-up"},
+  "gap": {"t": "IR gap sensor", "what": "An infrared emitter and receiver facing each other across the bill's path.", "use": "When a bill goes through, it breaks the beam, so the Arduino knows it actually made it out.", "pins": "D3"},
+  "magswitch": {"t": "Magnetic home switch", "what": "A magnet sensor on a little post under the carousel.", "use": "It triggers when the carousel's magnet passes over it. That's how we know where home is.", "pins": "D35, plus 5 V and GND"},
+  "magnet": {"t": "Carousel home magnet", "what": "A toonie-sized magnet stuck to the carousel.", "use": "Trips the home switch underneath once every spin."},
+  "motor-car": {"t": "Carousel motor", "what": "A 28BYJ-48 geared stepper motor (5 V).", "use": "Sits under the hub and spins the carousel through the direct-drive coupler."},
+  "motor-lift": {"t": "Lift motor", "what": "A 28BYJ-48 geared stepper motor (5 V).", "use": "Turns the pinion that moves the cradle up and down."},
+  "motor-roll": {"t": "Output roller motor", "what": "A 28BYJ-48 geared stepper motor (5 V).", "use": "Spins the output roller through the coupler on the roller's axle."},
+  "motor-in": {"t": "Input motor (cut)", "what": "A 28BYJ-48 geared stepper motor.", "use": "Would've turned the input roller. Cut with the rest of the intake."},
+  "colour": {"t": "Colour sensor (cut)", "what": "A colour sensor board with two white LEDs.", "use": "The plan was to read each incoming bill's colour to figure out what it's worth. Cut with the intake."},
+  "wire-usb": {"t": "USB power cable", "use": "Runs from the Anker power bank on the side to the Arduino."},
+  "wire-feed": {"t": "Motor power feed", "use": "Brings 5 V from the power bank to the lever-nut splitters that feed the motor drivers."},
+  "wire-gnd": {"t": "Ground jumper", "use": "Ties the motor supply's ground to the Arduino's GND. Without it, the driver boards won't respond."},
+  "wire-motor": {"t": "Motor lead", "use": "Connects a stepper to its driver, with some slack so moving parts don't yank on it."},
+  "wire-sensor": {"t": "Sensor harness", "use": "Carries power and the signal between a sensor and the Arduino."},
+  "wire-i2c": {"t": "I²C harness", "use": "Hooks the Arduino up to the old I/O expander from the Uno plan."},
+  "wire-power": {"t": "Driver power wires", "use": "Brings 5 V and ground from the splitters to a driver board."},
+  "wire-signal": {"t": "Driver signal harness", "use": "Carries the four step signals from the Arduino to a driver board."},
 };
 
 /* ---------- Short descriptions for the mechanical parts ---------- */
 const DESC = [
-  [/^Carousel Tray/, 'One of seven compartments, one for each denomination. Bills are loaded by hand.'],
-  [/^Carousel gate/, "Closes off the front of the compartment so bills don't fly out while the carousel turns. The arms on the lift cradle push it up to let a bill through."],
-  [/gate arm/, "Rides up with the lift cradle and pushes the compartment's gate open as the roller rises."],
-  [/hub/, 'The hub the seven compartments lock into. The carousel motor turns it from underneath.'],
+  [/^Carousel Tray/, "One of the seven compartments, one for each kind of bill. You load the bills by hand."],
+  [/^Carousel gate/, "Blocks the front of the compartment so bills don't fly out while the carousel spins. The arms on the lift cradle push it up to let a bill through."],
+  [/gate arm/, "Rides up with the lift cradle and pushes the compartment's gate open as the roller comes up."],
+  [/hub/, "The hub all seven compartments lock into. The carousel motor turns it from underneath."],
   [/direct-drive carousel coupler/, "Connects the carousel motor's shaft straight to the hub."],
-  [/Rotating bearing/, 'Turns with the carousel on top of the fixed bearing plate.'],
-  [/Fixed bearing|Bearing pedestal/, 'Holds the carousel up and lets it turn smoothly.'],
-  [/Payout lift cradle/, "Holds the output roller. The lift raises it through a compartment's bottom slot to reach the bills, then drops it before the carousel turns."],
-  [/Payout lift pinion/, 'The pinion gear of the rack and pinion that moves the cradle up and down.'],
-  [/O-ring/, 'A rubber O-ring tyre that grips the bottom bill.'],
-  [/Payout roller/, 'Part of the output roller, which pushes out one bill at a time.'],
-  [/guide rail/, 'Keeps the cradle moving straight up and down.'],
-  [/receiving tray/, 'Where paid-out bills land.'],
-  [/Cassette/, 'Housing around the payout mechanism, drawn see-through here.'],
+  [/Rotating bearing/, "Spins with the carousel on top of the fixed bearing plate."],
+  [/Fixed bearing|Bearing pedestal/, "Holds the carousel up and lets it spin smoothly."],
+  [/Payout lift cradle/, "Holds the output roller. The lift pushes it up through a slot in the compartment's floor to reach the bills, then drops it before the carousel spins."],
+  [/Payout lift pinion/, "The gear of the rack and pinion that moves the cradle up and down."],
+  [/O-ring/, "A rubber O-ring that grips the bottom bill."],
+  [/Payout roller/, "Part of the output roller, which pushes out one bill at a time."],
+  [/guide rail/, "Keeps the cradle moving straight up and down."],
+  [/receiving tray/, "Where your cash lands."],
+  [/Cassette/, "The housing around the payout mechanism, see-through here so you can look inside."],
   [/payout axle coupler/, "Connects the roller motor's shaft to the roller's axle."],
-  [/pinion journal/, 'Supports the end of the pinion shaft.'],
-  [/^Base_/, 'One tile of the base, which is split into a 3 × 3 grid of pieces.'],
-  [/electronics carrier|driver carrier/, 'A removable tray that holds circuit boards so they can be lifted out for service.'],
-  [/splitter saddle/, 'Holds the lever-nut splitters in place.'],
+  [/pinion journal/, "Holds up the end of the pinion shaft."],
+  [/^Base_/, "One tile of the base. We split it into a 3 × 3 grid so each piece fits on the printer."],
+  [/electronics carrier|driver carrier/, "A removable tray for circuit boards, so we can pull them out to work on them."],
+  [/splitter saddle/, "Holds the lever-nut splitters in place."],
   [/tie-down/, "A rail for tying down the carousel motor's cable."],
-  [/Magnet switch post/, 'Holds the home switch just under the carousel.'],
-  [/Sloped UI panel/, 'The sloped control panel facing the players.'],
-  [/Input Tray/, 'The tray where players would have fed in their bills.'],
-  [/[Ii]nput [Rr]oller|roller gear|motor gear/, 'Part of the input roller that would have pulled bills in.'],
-  [/Colour_Board|wiring upright/, 'A mount for the intake electronics.'],
+  [/Magnet switch post/, "Holds the home switch just under the carousel."],
+  [/Sloped UI panel/, "The sloped control panel that faces the players."],
+  [/Input Tray/, "Where players would've fed in their bills."],
+  [/[Ii]nput [Rr]oller|roller gear|motor gear/, "Part of the input roller that would've pulled bills in."],
+  [/Colour_Board|wiring upright/, "A mount for the intake electronics."],
 ];
 
 let renderer;
@@ -202,7 +202,7 @@ if (renderer) {
   }
   function describe(p) {
     const d = (DESC.find(([r]) => r.test(p.name)) || [0, ''])[1];
-    return p.i ? 'Cut from the demo build. ' + (d || 'Part of the bill intake.') : d;
+    return p.i ? 'We cut this for the demo. ' + (d || 'Part of the bill intake.') : d;
   }
 
   // ---------- part photos (optional files in images/parts/) ----------
@@ -394,7 +394,7 @@ if (renderer) {
     if (state.iso) { state.elec = true; state.wires = true; }
     applyLook();
     if (state.iso) {
-      showInfo('electronics', 'Just the electronics', 'Tap a board, sensor, motor or wire to see what it is and how we use it.');
+      showInfo('electronics', 'Just the electronics', 'Tap any board, sensor, motor or wire to see what it does.');
       const box = new THREE.Box3();
       parts.forEach(m => { const p = m.userData; if ((p.e || p.w || p.g === 'motor') && !p.i) box.expandByObject(m); });
       const c = box.getCenter(new THREE.Vector3());
@@ -406,7 +406,7 @@ if (renderer) {
   $('bIntake').addEventListener('click', () => {
     state.intake = !state.intake;
     applyLook();
-    if (state.intake) showInfo('intake', 'The intake we cut', 'Shown in coral: the input tray, input roller, colour sensor and their motor and wiring. We cut them so the payout side would be ready for the demo.');
+    if (state.intake) showInfo('intake', 'The intake we cut', "The coral parts are the intake: the input tray, input roller and colour sensor, plus their motor and wiring. We cut all of it so the payout side would actually be ready for the demo.");
     else hideInfo();
   });
 
@@ -496,7 +496,7 @@ if (renderer) {
     bill.visible = false;
     const step = (Math.PI * 2) / 7;
     const r0 = carRot, r1 = carRot - step * (1 + Math.floor(Math.random() * 3));
-    payoutPages = [['payout', 'Running a payout', "The carousel turns a compartment over the roller. The lift rises, its arms push the compartment's gate open, and the roller feeds one bill out. This animates how the machine is designed to work."]];
+    payoutPages = [['payout', 'Running a payout', "The carousel spins the right compartment over the roller. Then the lift comes up, its arms pop the gate open, and the roller pushes a bill out. This is how it's supposed to work."]];
     showPayoutPage(0);
     await tween(1100, k => { carRot = r0 + (r1 - r0) * k; carGroup.rotation.z = carRot; });
     const tray = nearestTo(trayAngles, a => a);
@@ -512,7 +512,7 @@ if (renderer) {
       const r = bp.r0 + (bp.r1 - bp.r0) * k;
       bill.position.set(axis.x + dir.x * r, axis.y + dir.y * r, bp.z0 + (bp.z1 - bp.z0) * Math.max(0, (k - 0.35) / 0.65));
     });
-    payoutPages.push(['payout', `Paid out one $${VALS[tray ?? 0]} bill`, 'The gap sensor sees it go by. Then the lift drops, the gate closes, and the carousel is free to turn again. (Compartment colours on this model are for illustration.)']);
+    payoutPages.push(['payout', `Paid out one $${VALS[tray ?? 0]} bill`, "The gap sensor catches it going past. Then the lift drops, the gate closes, and the carousel can spin again. (We colour-coded the compartments here so it's easier to follow.)"]);
     showPayoutPage(1);
     await tween(650, k => setLift(LIFT_MM * (1 - k), gate));
     clearTimeout(billTimer);

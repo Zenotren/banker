@@ -5,25 +5,25 @@ const $ = id => document.getElementById(id);
 
 /* ---------- Title-deed cards ---------- */
 const CARDS = [
-  {c:'var(--navy)', k:'Controller', t:'Arduino Mega 2560', d:'The brain. Reads the keypad, button and sensors, runs the menus and drives all three motors.', rows:[['Board','Elegoo Mega2560 R3'],['Pins','54 digital, 16 analog']]},
-  {c:'var(--orange)', k:'Player input', t:'4 × 4 keypad', d:'Type an amount, # to confirm, * to delete, D to go back. A, B and C pick Withdraw, Deposit and Pay.', rows:[['Pins','A4 to A11']]},
-  {c:'var(--yellow)', fc:'#2a2200', k:'Display', t:'16 × 2 LCD', d:'Shows the menu, the amount being typed and "Take your cash!" when a payout is done.', rows:[['Mode','Parallel, 4-bit'],['Pins','D11, D12, D22 to D25']]},
-  {c:'var(--red)', k:'Player input', t:'Pass GO button', d:'One press pays the $200 salary for passing GO.', rows:[['Pin','D10, internal pull-up']]},
-  {c:'var(--pink)', k:'Motion', t:'28BYJ-48 steppers', d:'Small 5 V geared stepper motors. One turns the carousel, one drives the lift and one spins the output roller.', rows:[['Quantity','3']]},
-  {c:'var(--brown)', k:'Motion', t:'ULN2003 drivers', d:'Switch the motor current when the Arduino signals them. Motor power comes from a separate 5 V supply.', rows:[['Quantity','3, one per motor'],['Ground','Shared with Arduino']]},
-  {c:'var(--sky)', fc:'#0d2b3d', k:'Sensor', t:'Magnetic home switch', d:'A magnet on the carousel and a magnetic switch mark the home position, so every turn starts from a known spot.', rows:[['Pin','D35']]},
-  {c:'var(--sky)', fc:'#0d2b3d', k:'Sensor', t:'IR bill sensor', d:'Watches the exit so the Arduino can count each bill as it leaves.', rows:[['Pin','D3'],['Final model','Being confirmed']]},
-  {c:'var(--gp)', k:'Mechanism', t:'Carousel', d:'Seven compartments that slide onto a hub with dovetail sockets, one per denomination. Loaded by hand.', rows:[['Capacity','45 bills each (target)']]},
-  {c:'var(--gp)', k:'Mechanism', t:'Lift cradle', d:"Holds the output roller. It raises the roller through the compartment's bottom slot to reach the bills, then lowers it before the carousel turns.", rows:[['Drive','Rack and pinion']]},
-  {c:'var(--gp)', k:'Mechanism', t:'Output roller', d:'Rubber O-ring tyres grip the bottom bill and push it out, aiming for exactly one bill per feed.', rows:[]},
-  {c:'#3b4a43', k:'Power', t:'5 V power bank', d:"Feeds the motor rail on the breadboard. The rail's negative side joins the Arduino's ground so the drivers respond.", rows:[['Powers','The three motor drivers']]},
+  {"c": "var(--navy)", "k": "Controller", "t": "Arduino Mega 2560", "d": "The brain of the whole thing. It reads the keypad, button and sensors, runs the menus, and drives all three motors.", "rows": [["Board", "Elegoo Mega2560 R3"], ["Pins", "54 digital, 16 analog"]]},
+  {"c": "var(--orange)", "k": "Player input", "t": "4 × 4 keypad", "d": "Type how much you want, # to confirm, * to delete, D to go back. A, B and C are Withdraw, Deposit and Pay.", "rows": [["Pins", "A4 to A11"]]},
+  {"c": "var(--yellow)", "k": "Display", "t": "16 × 2 LCD", "d": "Shows the menu, whatever amount you're typing, and \"Take your cash!\" when it's done.", "rows": [["Mode", "Parallel, 4-bit"], ["Pins", "D11, D12, D22 to D25"]], "fc": "#2a2200"},
+  {"c": "var(--red)", "k": "Player input", "t": "Pass GO button", "d": "Press it once and you get your $200 for passing GO. That's it.", "rows": [["Pin", "D10, internal pull-up"]]},
+  {"c": "var(--pink)", "k": "Motion", "t": "28BYJ-48 steppers", "d": "Cheap little 5 V geared motors. One spins the carousel, one runs the lift, and one turns the roller.", "rows": [["Quantity", "3"]]},
+  {"c": "var(--brown)", "k": "Motion", "t": "ULN2003 drivers", "d": "These switch the motor current whenever the Arduino tells them to. The motors get their power from a separate 5 V supply.", "rows": [["Quantity", "3, one per motor"], ["Ground", "Shared with Arduino"]]},
+  {"c": "var(--sky)", "k": "Sensor", "t": "Magnetic home switch", "d": "There's a magnet on the carousel and a magnet sensor underneath. When they line up, the Arduino knows it's home, so every spin starts from the same spot.", "rows": [["Pin", "D35"]], "fc": "#0d2b3d"},
+  {"c": "var(--sky)", "k": "Sensor", "t": "IR bill sensor", "d": "Sits at the exit and watches for bills, so the Arduino can count every one that actually comes out.", "rows": [["Pin", "D3"], ["Final model", "Being confirmed"]], "fc": "#0d2b3d"},
+  {"c": "var(--gp)", "k": "Mechanism", "t": "Carousel", "d": "Seven compartments that slide onto a hub with dovetails, one for each kind of bill. You load them by hand.", "rows": [["Capacity", "45 bills each (target)"]]},
+  {"c": "var(--gp)", "k": "Mechanism", "t": "Lift cradle", "d": "Holds the output roller. It pushes the roller up through a slot in the bottom of the compartment to reach the bills, then drops it back down before the carousel spins.", "rows": [["Drive", "Rack and pinion"]]},
+  {"c": "var(--gp)", "k": "Mechanism", "t": "Output roller", "d": "Rubber O-rings grip the bottom bill and push it out. The goal is exactly one bill every time.", "rows": []},
+  {"c": "#3b4a43", "k": "Power", "t": "5 V power bank", "d": "Powers the motor rail on the breadboard. Its ground connects to the Arduino's ground, otherwise the drivers just ignore everything.", "rows": [["Powers", "The three motor drivers"]]},
 ];
 const CUT = [
-  {k:'Intake', t:'Colour sensor', d:"APDS9960. It was going to read each bill's colour to tell which denomination it was."},
-  {k:'Intake', t:'Input roller', d:"Would have pulled a player's bills into the machine."},
-  {k:'Intake', t:'Input IR sensor', d:'Would have spotted each bill coming in.'},
-  {k:'Electrical', t:'I/O expander', d:'Not needed once we moved to the Mega and its extra pins.'},
-  {k:'Feedback', t:'Speaker', d:'Removed from scope early on.'},
+  {"k": "Intake", "t": "Colour sensor", "d": "APDS9960. The idea was to read each bill's colour to figure out what it's worth."},
+  {"k": "Intake", "t": "Input roller", "d": "Would've pulled your bills into the machine."},
+  {"k": "Intake", "t": "Input IR sensor", "d": "Would've spotted each bill coming in."},
+  {"k": "Electrical", "t": "I/O expander", "d": "Didn't need it anymore once we switched to the Mega."},
+  {"k": "Feedback", "t": "Speaker", "d": "Got cut pretty early on."},
 ];
 const rows = r => r.length ? `<ul class="rows">${r.map(([a,b]) => `<li><span>${esc(a)}</span><i></i><b>${esc(b)}</b></li>`).join('')}</ul>` : '';
 $('cards').innerHTML = CARDS.map(x => `<div class="pc rv" style="--c:${x.c};${x.fc?'--fc:'+x.fc:''}"><div class="band-c"><small>${esc(x.k)}</small><h3>${esc(x.t)}</h3></div><div class="body"><p>${esc(x.d)}</p>${rows(x.rows)}</div></div>`).join('');
@@ -72,14 +72,14 @@ $('lb').addEventListener('click', e => { if (e.target === $('lb')) closeLb(); })
 /* ---------- Team ---------- */
 const TOKENS = {hat:'Top hat', car:'Car', boot:'Boot', dog:'Dog', ship:'Battleship', thimble:'Thimble', iron:'Iron', barrow:'Wheelbarrow'};
 const TEAM = [
-  {name:'Aung', role:'Backend logic', work:'Change-making and the bank ledger: which bills to pay and how many are left. Also the Pass GO button and motor code.', token:'iron'},
-  {name:'Minh', role:'Player interface', work:'Keypad and LCD drivers, the menu screens you can try above, motor code and wiring.', token:'barrow'},
-  {name:'Osy', role:'Motors and validation', work:'Motor testing and driver selection, wiring, cradle testing, and 3D printing and validation.', token:'car'},
-  {name:'Milo', role:'Concept and prototyping', work:'Conceptual design, 3D mock-up modelling, prototyping and the design for raising the output motor.', token:'hat'},
-  {name:'Zen', role:'Electrical integration', work:'Tested and selected the sensors.', token:'boot'},
-  {name:'Felix', role:'Software lead and testing', work:'Code reviews, unit tests, the automatic build checks on GitHub and the pin maps.', token:'thimble'},
-  {name:'Crystal', role:'CAD and casing', work:'3D modelling of the machine and its casing, and the poster design.', token:'ship'},
-  {name:'Kaitlyn', role:'CAD and casing', work:'3D modelling of the machine and its casing, the gated carousel design and the final prints.', token:'dog'},
+  {"name": "Aung", "role": "Backend logic", "work": "Change-making and the bank ledger (which bills to pay and how many are left), plus the Pass GO button and motor code.", "token": "iron"},
+  {"name": "Minh", "role": "Player interface", "work": "Keypad and LCD drivers, the menu screens you can try up above, motor code and wiring.", "token": "barrow"},
+  {"name": "Osy", "role": "Motors and validation", "work": "Testing the motors and picking the drivers, wiring, testing the cradle, plus 3D printing and validation.", "token": "car"},
+  {"name": "Milo", "role": "Concept and prototyping", "work": "Conceptual design, 3D mock-ups, prototyping, and the design for raising the output motor.", "token": "hat"},
+  {"name": "Zen", "role": "Electrical integration", "work": "Tested and picked the sensors.", "token": "boot"},
+  {"name": "Felix", "role": "Software lead and testing", "work": "Code reviews, unit tests, the automatic build checks on GitHub, and the pin maps.", "token": "thimble"},
+  {"name": "Crystal", "role": "CAD and casing", "work": "3D modelling the machine and its casing, plus the poster design.", "token": "ship"},
+  {"name": "Kaitlyn", "role": "CAD and casing", "work": "3D modelling the machine and its casing, the gated carousel design, and the final prints.", "token": "dog"},
 ];
 const tokenOf = name => TEAM.find(m => m.name === name)?.token;
 const miniToken = name => { const t = tokenOf(name); return t ? `<i class="mt" title="${esc(name)}: ${esc(TOKENS[t])}"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#t-${t}"/></svg></i>` : ''; };
